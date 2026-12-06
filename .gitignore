@@ -1,4 +1,5 @@
 public/**/*.html
 public/**/*.xml
+repomix*
 node_modules/
 pdf-template/node_modules/

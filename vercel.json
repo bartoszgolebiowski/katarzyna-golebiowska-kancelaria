@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/assets/pdf/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.kieleckinotariusz.pl" }], "destination": "https://kieleckinotariusz.pl/:path*", "permanent": true },
     { "source": "/baza-wiedzy/testament-darowizna-dozywocie/spoke-8-darowizna-mieszkanie-corka-rozwod.html", "destination": "/baza-wiedzy/testament-darowizna-dozywocie/", "permanent": true },

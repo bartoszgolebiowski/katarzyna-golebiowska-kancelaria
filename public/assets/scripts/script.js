@@ -114,7 +114,6 @@ if (contactForm) {
 
     const getVal = (selector) =>
       (contactForm.querySelector(selector)?.value || "").trim();
-    const name = getVal("#name");
     const phone = getVal("#phone");
     const email = getVal("#email");
     const matterEl = contactForm.querySelector("#matter");
@@ -123,11 +122,40 @@ if (contactForm) {
       : "";
     const message = getVal("#message");
 
-    const subjectRaw = `${matter} - formularz ze strony: ${matter}`;
-
-    const bodyRaw = `Imię i nazwisko: ${name}\nTelefon: ${phone}\nEmail: ${email}\nRodzaj sprawy: ${matter}\n\nOpis sprawy:\n${message}`;
+    const subjectRaw = `Zapytanie ze strony – ${matter}`;
+    const contactLines = [`Rodzaj sprawy: ${matter}`];
+    if (phone) contactLines.push(`Telefon: ${phone}`);
+    if (email) contactLines.push(`E-mail: ${email}`);
+    const bodyRaw = `${contactLines.join("\n")}\n\nOpis sprawy:\n${message}`;
 
     const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyRaw)}`;
+
+    const feedback = document.getElementById("contact-form-feedback");
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.innerHTML = "";
+      const info = document.createElement("p");
+      info.style.margin = "0 0 10px 0";
+      info.textContent =
+        "Otwieramy Twój program pocztowy… Jeśli korzystasz z poczty w przeglądarce (np. Gmail, WP, Onet) i okno wiadomości się nie otworzyło, skopiuj gotową treść i wyślij ją na adres " +
+        to +
+        ":";
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "button button--small";
+      copyBtn.textContent = "Skopiuj e-mail i treść zapytania";
+      copyBtn.addEventListener("click", async () => {
+        const clipText = `Do: ${to}\nTemat: ${subjectRaw}\n\n${bodyRaw}`;
+        try {
+          await navigator.clipboard.writeText(clipText);
+          copyBtn.textContent = "Skopiowano do schowka ✓";
+        } catch {
+          window.prompt("Skopiuj poniższą treść wiadomości:", clipText);
+        }
+      });
+      feedback.appendChild(info);
+      feedback.appendChild(copyBtn);
+    }
 
     // Open user's mail client with prefilled subject and body
     window.location.href = mailto;
