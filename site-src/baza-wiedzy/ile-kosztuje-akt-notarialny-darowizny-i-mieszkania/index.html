@@ -50,12 +50,12 @@ schema_json: |
               {
                 "@type": "Question",
                 "name": "Od czego zależy koszt sporządzenia aktu notarialnego?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Wynagrodzenie notariusza (taksa notarialna) podlega ograniczeniom określonym w rozporządzeniu Ministra Sprawiedliwości. Przepisy wskazują maksymalne stawki, a podstawą obliczeń jest zwykle wartość przedmiotu umowy. Do wynagrodzenia dolicza się podatek VAT w wysokości 23%. Do kosztów dochodzą także wypisy aktu, opłata za wniosek wieczystoksięgowy, opłata rejestracyjna, ewentualne podatki oraz opłaty sądowe za wpisy do księgi wieczystej." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Wynagrodzenie notariusza (taksa notarialna) podlega ograniczeniom określonym w rozporządzeniu Ministra Sprawiedliwości. Przepisy wskazują maksymalne stawki, a podstawą obliczeń jest zwykle wartość przedmiotu umowy. Do wynagrodzenia dolicza się podatek VAT w wysokości 23%. Do kosztów dochodzą także wypisy aktu, opłata za wniosek wieczystoksięgowy, opłata rejestracyjna (CREWAN – 5 zł), ewentualne podatki oraz opłaty sądowe za wpisy do księgi wieczystej." }
               },
               {
                 "@type": "Question",
                 "name": "Ile kosztuje akt notarialny darowizny?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Przy darowiźnie lokalu o wartości 400 000 zł standardowa maksymalna taksa notarialna wynosi 2370 zł netto (2915,10 zł z VAT). Po uwzględnieniu obowiązujących od 5 listopada 2026 r. stawek za wniosek wieczystoksięgowy (do 300 zł netto) i wypisy (12 zł netto/str.) oraz opłaty sądowej (200 zł) i rejestracyjnej (5 zł), łączny koszt w standardowej sprawie w I grupie podatkowej wynosi ok. 3932 zł brutto." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Przy darowiźnie lokalu o wartości 400 000 zł standardowa maksymalna taksa notarialna wynosi 2370 zł netto (2915,10 zł z VAT; przy uldze z art. 16 ustawy o podatku od spadków i darowizn w I grupie może to być połowa stawki). Po uwzględnieniu obowiązujących od 5 listopada 2026 r. stawek za wniosek wieczystoksięgowy (do 300 zł netto) i wypisy (12 zł netto/str.) oraz opłaty sądowej (200 zł) i rejestracyjnej (CREWAN – 5 zł), łączny koszt w standardowej sprawie w grupie zerowej (zwolnionej z podatku) wynosi ok. 3932 zł brutto." }
               },
               {
                 "@type": "Question",
@@ -65,7 +65,7 @@ schema_json: |
               {
                 "@type": "Question",
                 "name": "Ile kosztuje akt notarialny zakupu mieszkania?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Maksymalna taksa notarialna przy sprzedaży lokalu mieszkalnego wynosi połowę stawki podstawowej. Przy mieszkaniu o wartości 400 000 zł jest to 1185 zł netto (1457,55 zł brutto), a szacowany koszt całkowity z PCC 2% (8000 zł), wnioskiem wieczystoksięgowym, wypisami, opłatą sądową i rejestracyjną wg stawek z listopada 2026 r. to ok. 10 474,35 zł brutto (lub o 8000 zł mniej przy zwolnieniu z PCC na pierwsze mieszkanie)." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Maksymalna taksa notarialna przy sprzedaży lokalu mieszkalnego wynosi połowę stawki podstawowej. Przy mieszkaniu o wartości 400 000 zł jest to 1185 zł netto (1457,55 zł brutto), a szacowany koszt całkowity z PCC 2% (8000 zł), wnioskiem wieczystoksięgowym, wypisami, opłatą sądową i opłatą rejestracyjną (CREWAN – 5 zł) wg stawek z listopada 2026 r. to ok. 10 474,35 zł brutto (lub o 8000 zł mniej przy zwolnieniu z PCC na pierwsze mieszkanie)." }
               }
             ]
           }
@@ -133,10 +133,14 @@ schema_json: |
               </p>
               <ul>
                 <li>koszty wypisów aktu,</li>
-                <li>opłata rejestracyjna,</li>
+                <li>opłata za wniosek wieczystoksięgowy,</li>
+                <li>opłata rejestracyjna (CREWAN – 5 zł),</li>
                 <li>należności podatkowe (jeśli występują),</li>
                 <li>opłaty sądowe za wpisy do księgi wieczystej.</li>
               </ul>
+              <p>
+                Pełne zestawienie stawek maksymalnych, opłat sądowych i zasad rozliczania prezentuje <a href="{{relativeRoot}}oplaty.html">cennik notariusza w Kielcach</a>.
+              </p>
             </div>
 
             <div class="blog-prose__section">
@@ -146,7 +150,7 @@ schema_json: |
               </p>
               <p><strong>Przykład (lokal o wartości 400 000 zł):</strong></p>
               <p>
-                Standardowa maksymalna taksa wynosi 2370 zł netto (2915,10 zł z VAT). Po doliczeniu kosztu wypisów, opłat sądowych i opłaty rejestracyjnej, w standardowej, nieskomplikowanej sprawie łączny koszt wynosi ok. 3587 zł brutto.
+                Standardowa maksymalna taksa wynosi 2370 zł netto (2915,10 zł z VAT). Po uwzględnieniu obowiązujących od 5 listopada 2026 r. stawek za wniosek wieczystoksięgowy (do 300 zł netto) i wypisy (12 zł netto/str.) oraz opłaty sądowej (200 zł) i rejestracyjnej (CREWAN – 5 zł), łączny koszt w standardowej, nieskomplikowanej sprawie w grupie zerowej (zwolnionej z podatku) wynosi ok. 3932 zł brutto.
               </p>
               <p>
                 W określonych przypadkach przepisy przewidują obniżenie maksymalnej taksy o połowę. Dotyczy to m.in. darowizny lokalu stanowiącego odrębną nieruchomość między osobami zaliczonymi do I grupy podatkowej, gdy nabywcy są uprawnieni do szczególnej ulgi mieszkaniowej określonej w art. 16 ustawy o podatku od spadków i darowizn.
@@ -172,7 +176,7 @@ schema_json: |
               <ul>
                 <li>Maksymalna taksa notarialna: 1185 zł netto (1457,55 zł brutto)</li>
                 <li>Podatek od czynności cywilnoprawnych (PCC 2%): 8000 zł</li>
-                <li>Szacowany koszt całkowity (taksa + VAT + PCC + wypisy + opłata sądowa + rejestracja): ok. 10 129,95 zł brutto</li>
+                <li>Szacowany koszt całkowity (taksa + VAT + PCC + wniosek wieczystoksięgowy + wypisy + opłata sądowa + opłata rejestracyjna CREWAN wg stawek z listopada 2026 r.): ok. 10 474,35 zł brutto</li>
               </ul>
 
               <h3>Mieszkanie o wartości 600 000 zł</h3>
@@ -255,7 +259,8 @@ schema_json: |
               <ul>
                 <li>taksa notarialna powiększona o 23% VAT,</li>
                 <li>opłaty za wypisy aktu,</li>
-                <li>opłata rejestracyjna,</li>
+                <li>opłata za wniosek wieczystoksięgowy,</li>
+                <li>opłata rejestracyjna (CREWAN – 5 zł),</li>
                 <li>opłaty sądowe za wpisy/wykreślenia w księdze wieczystej,</li>
                 <li>podatek od spadków i darowizn lub podatek PCC (jeśli są należne),</li>
                 <li>koszty innych czynności wynikających bezpośrednio z treści aktu.</li>
@@ -270,7 +275,7 @@ schema_json: |
                 <li>dla sprzedaży: cena transakcyjna, sposób finansowania (gotówka czy kredyt hipoteczny) oraz tytuł nabycia lokalu przez obecnego właściciela.</li>
               </ul>
               <p>
-                Osoby planujące dokonanie czynności notarialnej w Kielcach mogą zwrócić się bezpośrednio do Kancelarii Notarialnej Katarzyny Gołębiowskiej przy ul. Świętego Leonarda 16/7, aby skonsultować wymagane dokumenty oraz otrzymać precyzyjną wycenę dla danej sprawy.
+                Osoby planujące dokonanie czynności notarialnej w Kielcach mogą zwrócić się bezpośrednio do Kancelarii Notarialnej Katarzyny Gołębiowskiej przy ul. Świętego Leonarda 16/7, aby skonsultować wymagane dokumenty oraz otrzymać precyzyjną wycenę dla danej sprawy. Przed wizytą warto też przejrzeć <a href="{{relativeRoot}}oplaty.html">szczegółowe opłaty notarialne</a> obowiązujące w naszej kancelarii.
               </p>
             </div>
 
@@ -280,7 +285,7 @@ schema_json: |
                 <li><a href="../../baza-wiedzy/testament-darowizna-dozywocie/">Testament, darowizna czy dożywocie</a></li>
                 <li><a href="../../baza-wiedzy/zakup-mieszkania-rynek-wtorny/">Zakup mieszkania z rynku wtórnego w Kielcach</a></li>
                 <li><a href="../../baza-wiedzy/nieruchomosc-lesna-jak-bezpiecznie-i-prawidlowo-nabyc/">Zakup działki leśnej – procedura i prawo pierwokupu</a></li>
-                <li><a href="../../oplaty.html">Cennik i taksa notarialna w Kielcach</a></li>
+                <li><a href="{{relativeRoot}}oplaty.html">Aktualna taksa notarialna 2026 i cennik opłat w Kielcach</a></li>
                 <li><a href="../../baza-wiedzy/nowa-taksa-notarialna/">Zmiany w taksie notarialnej od listopada 2026 r.</a></li>
                 <li><a href="../../czynnosci-notarialne.html#umowy">Sporządzanie umów sprzedaży i darowizny w Kielcach</a></li>
               </ul>

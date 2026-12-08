@@ -9,10 +9,59 @@ schema_json: |
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://kieleckinotariusz.pl/" },
-        { "@type": "ListItem", "position": 2, "name": "Czynności notarialne", "item": "https://kieleckinotariusz.pl/czynnosci-notarialne.html" }
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://kieleckinotariusz.pl/" },
+            { "@type": "ListItem", "position": 2, "name": "Czynności notarialne", "item": "https://kieleckinotariusz.pl/czynnosci-notarialne.html" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Jak przygotować się do wizyty w kancelarii notarialnej w Kielcach?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Przed umówieniem terminu warto przesłać krótki opis planowanej czynności oraz skany podstawowych dokumentów lub numer księgi wieczystej. Kancelaria bezpłatnie wskaże kompletną listę wymaganych dokumentów oraz przygotuje szczegółową wycenę kosztów (taksy notarialnej, podatków i opłat sądowych)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Czy czynności notarialne można umówić w sobotę i czy wiąże się to z dodatkową opłatą?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tak. Kancelaria przy ul. Św. Leonarda 16/7 w Kielcach jest czynna także w soboty w godzinach 10:00–12:00 po wcześniejszym umówieniu terminu. Za czynności dokonywane w siedzibie kancelarii w sobotę nie jest pobierane żadne dodatkowe wynagrodzenie – obowiązują standardowe stawki taksy notarialnej."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kiedy notariusz może dokonać czynności poza kancelarią (np. w domu lub w szpitalu)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Co do zasady czynności notarialne odbywają się w siedzibie kancelarii, jednak w uzasadnionych przypadkach – np. ze względu na stan zdrowia, wiek lub pobyt w szpitalu – notariusz może dokonać czynności poza kancelarią. Za czynność wyjazdową maksymalne wynagrodzenie może zostać zwiększone o 100 zł netto za godzinę w porze dziennej (8:00–20:00) lub 200 zł netto za godzinę w porze nocnej i w dni wolne od pracy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Czy u notariusza w Kielcach można załatwić sprawy spadkowe bez postępowania sądowego?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tak. Jeżeli wszyscy spadkobiercy ustawowi i testamentowi są zgodni i stawią się w kancelarii, notariusz może sporządzić protokół dziedziczenia oraz akt poświadczenia dziedziczenia i zarejestrować go w Rejestrze Spadkowym. W kancelarii można także złożyć oświadczenie o przyjęciu lub odrzuceniu spadku oraz zawrzeć umowę o zrzeczenie się dziedziczenia."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Co należy zabrać ze sobą na podpisanie aktu notarialnego?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Każda osoba przystępująca do czynności musi posiadać ważny dokument tożsamości (dowód osobisty lub paszport) oraz komplet dokumentów wymaganych dla danej czynności. Przy czynnościach dotyczących nieruchomości lub pełnomocnictw do nich należy także upewnić się, że numer PESEL nie jest zastrzeżony w rejestrze zastrzeżeń numerów PESEL."
+              }
+            }
+          ]
+        }
       ]
     }
   </script>
@@ -123,7 +172,11 @@ schema_json: |
         </h2>
         <p>
           Przygotowanie projektów dokumentów notarialnych dostosowanych do
-          indywidualnych potrzeb klientów.
+          indywidualnych potrzeb klientów. Przed podpisaniem aktu notariusz
+          weryfikuje kompletność dokumentacji oraz zgodność planowanej
+          czynności z prawem – zobacz:
+          <a href="{{relativeRoot}}baza-wiedzy/odmowa-sporzadzenia-aktu-notarialnego/">Kiedy notariusz może odmówić sporządzenia aktu notarialnego?</a>
+          oraz <a href="{{relativeRoot}}oplaty.html">stawki za sporządzenie projektu aktu</a>.
         </p>
       </article>
 
@@ -132,7 +185,9 @@ schema_json: |
         <p>
           Poświadczenia własnoręczności podpisu, zgodności odpisów z
           okazanym dokumentem, daty okazania dokumentu oraz pozostawania
-          osoby przy życiu.
+          osoby przy życiu. Zobacz także:
+          <a href="{{relativeRoot}}baza-wiedzy/pelnomocnictwo/">Pełnomocnictwo notarialne i poświadczenie podpisu</a>
+          oraz <a href="{{relativeRoot}}baza-wiedzy/nowa-taksa-notarialna/">aktualne stawki za poświadczenia i wypisy</a>.
         </p>
       </article>
 
@@ -163,6 +218,45 @@ schema_json: |
           Zobacz:
           <a href="{{relativeRoot}}baza-wiedzy/notariusz-poza-kancelaria/">Akt notarialny w sobotę, wieczorem lub w domu klienta</a>.
         </p>
+      </article>
+
+      <article class="info-panel" id="faq">
+        <h2>Najczęściej zadawane pytania (FAQ)</h2>
+
+        <div class="info-sub-section">
+          <h3>Jak przygotować się do wizyty w kancelarii notarialnej w Kielcach?</h3>
+          <p>
+            Przed umówieniem terminu warto przesłać krótki opis planowanej czynności oraz skany podstawowych dokumentów lub numer księgi wieczystej. Kancelaria bezpłatnie wskaże kompletną listę wymaganych dokumentów oraz przygotuje szczegółową wycenę kosztów (taksy notarialnej, podatków i opłat sądowych).
+          </p>
+        </div>
+
+        <div class="info-sub-section">
+          <h3>Czy czynności notarialne można umówić w sobotę i czy wiąże się to z dodatkową opłatą?</h3>
+          <p>
+            Tak. Kancelaria przy ul. Św. Leonarda 16/7 w Kielcach jest czynna także w soboty w godzinach 10:00–12:00 po wcześniejszym umówieniu terminu. Za czynności dokonywane w siedzibie kancelarii w sobotę nie jest pobierane żadne dodatkowe wynagrodzenie – obowiązują standardowe stawki taksy notarialnej.
+          </p>
+        </div>
+
+        <div class="info-sub-section">
+          <h3>Kiedy notariusz może dokonać czynności poza kancelarią (np. w domu lub w szpitalu)?</h3>
+          <p>
+            Co do zasady czynności notarialne odbywają się w siedzibie kancelarii, jednak w uzasadnionych przypadkach – np. ze względu na stan zdrowia, wiek lub pobyt w szpitalu – notariusz może dokonać czynności poza kancelarią. Za czynność wyjazdową maksymalne wynagrodzenie może zostać zwiększone o 100 zł netto za godzinę w porze dziennej (8:00–20:00) lub 200 zł netto za godzinę w porze nocnej i w dni wolne od pracy.
+          </p>
+        </div>
+
+        <div class="info-sub-section">
+          <h3>Czy u notariusza w Kielcach można załatwić sprawy spadkowe bez postępowania sądowego?</h3>
+          <p>
+            Tak. Jeżeli wszyscy spadkobiercy ustawowi i testamentowi są zgodni i stawią się w kancelarii, notariusz może sporządzić protokół dziedziczenia oraz akt poświadczenia dziedziczenia i zarejestrować go w Rejestrze Spadkowym. W kancelarii można także złożyć oświadczenie o przyjęciu lub odrzuceniu spadku oraz zawrzeć umowę o zrzeczenie się dziedziczenia.
+          </p>
+        </div>
+
+        <div class="info-sub-section">
+          <h3>Co należy zabrać ze sobą na podpisanie aktu notarialnego?</h3>
+          <p>
+            Każda osoba przystępująca do czynności musi posiadać ważny dokument tożsamości (dowód osobisty lub paszport) oraz komplet dokumentów wymaganych dla danej czynności. Przy czynnościach dotyczących nieruchomości lub pełnomocnictw do nich należy także upewnić się, że numer PESEL nie jest zastrzeżony w rejestrze zastrzeżeń numerów PESEL.
+          </p>
+        </div>
       </article>
     </div>
 
