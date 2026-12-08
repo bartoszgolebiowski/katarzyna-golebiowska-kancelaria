@@ -10,10 +10,13 @@
   ],
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.kieleckinotariusz.pl" }], "destination": "https://kieleckinotariusz.pl/:path*", "permanent": true },
+    { "source": "/baza-wiedzy/testament-darowizna-dozywocie/spoke-6-drugi-zwiazek-testament-partnerka-dzieci.html", "destination": "/baza-wiedzy/testament-darowizna-dozywocie/", "permanent": true },
     { "source": "/baza-wiedzy/testament-darowizna-dozywocie/spoke-8-darowizna-mieszkanie-corka-rozwod.html", "destination": "/baza-wiedzy/testament-darowizna-dozywocie/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/baza-wiedzy/:slug/index.html", "destination": "/baza-wiedzy/:slug/", "permanent": true },
     { "source": "/blog.html", "destination": "/baza-wiedzy.html", "permanent": true },
+    { "source": "/blog/rozdzielnosc-majatkowa/", "destination": "/baza-wiedzy/rozdzielnosc-majatkowa/", "permanent": true },
+    { "source": "/blog/testament-darowizna-dozywocie/spoke-8-darowizna-mieszkanie-corka-rozwod.html", "destination": "/baza-wiedzy/testament-darowizna-dozywocie/", "permanent": true },
     { "source": "/blog/:path*", "destination": "/baza-wiedzy/:path*", "permanent": true }
   ]
 }
