@@ -18,14 +18,16 @@ schema_json: |
         "inLanguage": "pl",
         "image": "https://kieleckinotariusz.pl/assets/images/notariusz.jpg",
         "datePublished": "2026-11-27",
-        "dateModified": "2026-12-06",
         "author": {
           "@type": "Person",
           "name": "Katarzyna Gołębiowska",
           "jobTitle": "Notariusz"
         },
         "publisher": {
-          "@type": ["Notary", "LegalService"],
+          "@type": [
+            "Notary",
+            "LegalService"
+          ],
           "@id": "https://kieleckinotariusz.pl/#notary",
           "name": "Kancelaria Notarialna Katarzyna Gołębiowska",
           "url": "https://kieleckinotariusz.pl/",
@@ -50,45 +52,23 @@ schema_json: |
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://kieleckinotariusz.pl/" },
-          { "@type": "ListItem", "position": 2, "name": "Baza wiedzy", "item": "https://kieleckinotariusz.pl/baza-wiedzy.html" },
-          { "@type": "ListItem", "position": 3, "name": "Kiedy notariusz może odmówić sporządzenia aktu notarialnego?", "item": "https://kieleckinotariusz.pl/baza-wiedzy/odmowa-sporzadzenia-aktu-notarialnego/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
           {
-            "@type": "Question",
-            "name": "Czy notariusz może odmówić sporządzenia aktu, jeśli obie strony zgadzają się na jego treść?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tak. Zgodnie z art. 81 ustawy Prawo o notariacie notariusz ma obowiązek odmówić dokonania czynności notarialnej sprzecznej z prawem – nawet wtedy, gdy wszystkie strony transakcji zgodnie proszą o sporządzenie aktu (np. przy zaniżaniu ceny w akcie, pozornej darowiźnie lub próbie pominięcia prawa pierwokupu)."
-            }
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Strona główna",
+            "item": "https://kieleckinotariusz.pl/"
           },
           {
-            "@type": "Question",
-            "name": "Czy zastrzeżony numer PESEL uniemożliwia podpisanie aktu notarialnego?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tak, w przypadku czynności dotyczących nabycia, zbycia lub obciążenia nieruchomości, prawa użytkowania wieczystego lub spółdzielczego własnościowego prawa do lokalu oraz pełnomocnictw do tych czynności. Przed aktem notariusz weryfikuje strony w rejestrze zastrzeżeń numerów PESEL i w razie aktywnego zastrzeżenia lub niedostępności systemu musi odmówić dokonania czynności."
-            }
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Baza wiedzy",
+            "item": "https://kieleckinotariusz.pl/baza-wiedzy.html"
           },
           {
-            "@type": "Question",
-            "name": "Dlaczego notariusz może poprosić rodzinę o opuszczenie gabinetu podczas rozmowy ze starszym klientem?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Aby czynność prawna była ważna, osoba składająca oświadczenie woli musi działać w pełni świadomie i swobodnie. Rozmowa na osobności pozwala notariuszowi ocenić poczytalność strony i upewnić się, że klient rozumie treść czynności oraz nie działa pod presją osób towarzyszących."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Jak uniknąć odmowy sporządzenia aktu notarialnego w dniu wizyty?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Przed umówionym terminem warto przesłać do kancelarii skany dokumentów oraz numery ksiąg wieczystych do wstępnej, bezpłatnej weryfikacji, sprawdzić ważność dowodu osobistego, cofnąć ewentualne zastrzeżenie numeru PESEL oraz upewnić się, czy wymagana jest obecność lub notarialna zgoda współmałżonka."
-            }
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Kiedy notariusz może odmówić sporządzenia aktu notarialnego?",
+            "item": "https://kieleckinotariusz.pl/baza-wiedzy/odmowa-sporzadzenia-aktu-notarialnego/"
           }
         ]
       }
@@ -141,7 +121,7 @@ schema_json: |
       </div>
 
       <p class="blog-prose__lead">
-        Notariusz jako <strong>osoba zaufania publicznego</strong> ma obowiązek czuwać nad bezpieczeństwem obrotu prawnego. Niekiedy jednak klienci chcą nadać formę aktu notarialnego czynnościom bądź zamieścić w akcie notarialnym zapisy, które są sprzeczne z aktualnie obowiązującymi przepisami. Zgodnie z <strong>art. 81 ustawy Prawo o notariacie</strong> - notariusz ma obowiązek odmówić dokonania czynności notarialnej sprzecznej z prawem. Oznacza to, że w określonych przypadkach rejent nie tylko może, ale wręcz musi powiedzieć „nie” – nawet jeśli wszystkie strony transakcji zgodnie proszą o sporządzenie aktu.
+        Notariusz jako osoba zaufania publicznego ma obowiązek czuwać nad bezpieczeństwem obrotu prawnego. Niekiedy jednak klienci chcą nadać formę aktu notarialnego czynnościom bądź zamieścić w akcie notarialnym zapisy, które są sprzeczne z aktualnie obowiązującymi przepisami. Zgodnie z <strong>art. 81 ustawy Prawo o notariacie</strong> – notariusz ma obowiązek odmówić dokonania czynności notarialnej sprzecznej z prawem. Oznacza to, że w określonych przypadkach rejent nie tylko może, ale wręcz musi powiedzieć „nie” – nawet jeśli wszystkie strony transakcji zgodnie proszą o sporządzenie aktu.
       </p>
 
       <p>
@@ -151,7 +131,7 @@ schema_json: |
       <div class="blog-prose__section">
         <h2>1. Wątpliwości co do poczytalności lub świadomości klienta</h2>
         <p>
-          To najczęstsza, a zarazem jedna z najtrudniejszych sytuacji w pracy notariusza. Niestety w dużej mierze takie sytuacje zdarzają się podczas <a href="../../baza-wiedzy/notariusz-poza-kancelaria/">czynności wyjazdowych notariusza</a>. Jest to spowodowane tym, że w dużej mierze polegamy na osobach, które taką czynność umawiają. Widać to, przy osobach starszych, gdy zapewnienia rodziny są zupełnie inne niż rzeczywistość. Takie sytuacje i tak kończą się fiaskiem, ponieważ aby czynność prawna (np. <a href="../../baza-wiedzy/testament-darowizna-dozywocie/">darowizna mieszkania</a>, <a href="../../baza-wiedzy/testament-zachowek-wydziedziczenie/">testament</a> czy <a href="../../baza-wiedzy/pelnomocnictwo/">pełnomocnictwo</a>) była ważna, osoba składająca <strong>oświadczenie woli</strong> musi być w pełni świadoma.
+          To najczęstsza, a zarazem jedna z najtrudniejszych sytuacji w pracy notariusza. Niestety w dużej mierze takie sytuacje zdarzają się podczas <a href="../../baza-wiedzy/notariusz-poza-kancelaria/">czynności wyjazdowych notariusza</a>. Jest to spowodowane tym, że w dużej mierze polegamy na osobach, które taką czynność umawiają. Widać to, przy osobach starszych, gdy zapewnienia rodziny są zupełnie inne niż rzeczywistość. Takie sytuacje i tak kończą się fiaskiem, ponieważ aby czynność prawna (np. <a href="../../baza-wiedzy/testament-darowizna-dozywocie/">darowizna mieszkania</a>, <a href="../../baza-wiedzy/testament-zachowek-wydziedziczenie/">testament</a> czy <a href="../../baza-wiedzy/pelnomocnictwo/">pełnomocnictwo</a>) była ważna, osoba składająca oświadczenie woli musi być w pełni świadoma.
         </p>
         <p>
           Notariusz odmówi sporządzenia aktu, gdy podczas rozmowy ze stroną zauważy, że:
@@ -166,11 +146,11 @@ schema_json: |
       <div class="blog-prose__section">
         <h2>2. Czynność sprzeczna z prawem lub mająca na celu obejście ustawy</h2>
         <p>
-          Notariusz nie może firmować swoim podpisem umów, które łamią przepisy lub służą ukryciu rzeczywistego celu transakcji (tzw. <strong>czynności pozorne</strong>). Są to w szczególności sytuacje, takie jak:
+          Notariusz nie może firmować swoim podpisem umów, które łamią przepisy lub służą ukryciu rzeczywistego celu transakcji (tzw. czynności pozorne). Są to w szczególności sytuacje, takie jak:
         </p>
         <ul>
-          <li><strong>wyraźne zaniżanie ceny w akcie notarialnym</strong> – strony umawiają się na <a href="../../baza-wiedzy/zakup-mieszkania-rynek-wtorny/">sprzedaż mieszkania</a> za 500 000 zł, ale chcą wpisać do aktu 350 000 zł, a resztę rozliczyć „pod stołem”, by zapłacić niższy <strong>podatek PCC</strong>;</li>
-          <li><strong>pozorna darowizna zamiast sprzedaży</strong> – strony chcą nazwać umowę darowizną, aby uniknąć podatku lub <strong>prawa pierwokupu</strong>, choć w rzeczywistości kupujący płaci za nieruchomość;</li>
+          <li><strong>wyraźne zaniżanie ceny w akcie notarialnym</strong> – strony umawiają się na <a href="../../baza-wiedzy/zakup-mieszkania-rynek-wtorny/">sprzedaż mieszkania</a> za 500 000 zł, ale chcą wpisać do aktu 350 000 zł, a resztę rozliczyć „pod stołem”, by zapłacić niższy podatek PCC;</li>
+          <li><strong>pozorna darowizna zamiast sprzedaży</strong> – strony chcą nazwać umowę darowizną, aby uniknąć podatku lub prawa pierwokupu, choć w rzeczywistości kupujący płaci za nieruchomość;</li>
           <li><strong>próba sprzedaży nieruchomości z pominięciem prawa pierwokupu</strong> – gdy transakcja podlega określonym rygorom, lecz strony nie przyjmują tego do wiadomości.</li>
         </ul>
       </div>
@@ -178,37 +158,37 @@ schema_json: |
       <div class="blog-prose__section">
         <h2>3. Brak wymaganych dokumentów</h2>
         <p>
-          Akt notarialny nie dojdzie do skutku, jeśli okaże się, że w dokumentacji brakuje kluczowego zaświadczenia lub stan prawny w <strong>księdze wieczystej</strong> nie zgadza się z rzeczywistością.
+          Akt notarialny nie dojdzie do skutku, jeśli okaże się, że w dokumentacji brakuje kluczowego zaświadczenia lub stan prawny w księdze wieczystej nie zgadza się z rzeczywistością.
         </p>
         <p>
           Najczęstsze braki uniemożliwiające podpisanie aktu to:
         </p>
         <ul>
-          <li>brak <strong>zaświadczenia z urzędu skarbowego</strong> potwierdzającego uregulowanie podatku od spadków i darowizn bądź brak potwierdzenia złożenia wniosku <strong>SD-Z2</strong> (przy umowach gdzie podstawą nabycia są postanowienia o stwierdzeniu nabycia spadku bądź <a href="../../baza-wiedzy/poswiadczenie-dziedziczenia/">akty poświadczenia dziedziczenia</a>);</li>
+          <li>brak zaświadczenia z urzędu skarbowego potwierdzającego uregulowanie podatku od spadków i darowizn bądź brak potwierdzenia złożenia wniosku SD-Z2 (przy umowach gdzie podstawą nabycia są postanowienia o stwierdzeniu nabycia spadku bądź <a href="../../baza-wiedzy/poswiadczenie-dziedziczenia/">akty poświadczenia dziedziczenia</a>);</li>
           <li>nieaktualne dane w ewidencji gruntów lub niezgodność powierzchni lokalu z księgą wieczystą,</li>
-          <li>brak kompletu wymaganych dokumentów, w przypadku chęci założenia księgi wieczystej dla <strong>spółdzielczego własnościowego prawa do lokalu mieszkalnego</strong>, w szczególności zaświadczenia ze spółdzielni określającego skład lokalu oraz jego powierzchnię,</li>
-          <li>w przypadku, jeśli w sprzedawanej nieruchomości wpisana jest <strong>hipoteka</strong> - brak zaświadczenia o aktualnym stanie zadłużenia wraz z rachunkiem technicznym do spłaty kredytu.</li>
+          <li>brak kompletu wymaganych dokumentów, w przypadku chęci założenia księgi wieczystej dla spółdzielczego własnościowego prawa do lokalu mieszkalnego, w szczególności zaświadczenia ze spółdzielni określającego skład lokalu oraz jego powierzchnię,</li>
+          <li>w przypadku, jeśli w sprzedawanej nieruchomości wpisana jest hipoteka – brak zaświadczenia o aktualnym stanie zadłużenia wraz z rachunkiem technicznym do spłaty kredytu.</li>
         </ul>
       </div>
 
       <div class="blog-prose__section">
         <h2>4. Brak zgody współmałżonka przy majątku wspólnym</h2>
         <p>
-          Wielu klientów zapomina, że pozostawanie w związku małżeńskim (bez <a href="../../baza-wiedzy/rozdzielnosc-majatkowa/">rozdzielności majątkowej</a>) oznacza ograniczenia w samodzielnym dysponowaniu <a href="../../baza-wiedzy/majatek-wspolny-osobisty/">wspólnym majątkiem</a>. Nie można bez <strong>zgody małżonka</strong> sprzedać wspólnej nieruchomości. Na akcie muszą stawić się oboje małżonkowie (albo musi zostać przedstawiona zgoda drugiego małżonka w formie <strong>aktu notarialnego</strong>). Bez niej notariusz nie sporządzi umowy.
+          Wielu klientów zapomina, że pozostawanie w związku małżeńskim (bez <a href="../../baza-wiedzy/rozdzielnosc-majatkowa/">rozdzielności majątkowej</a>) oznacza ograniczenia w samodzielnym dysponowaniu <a href="../../baza-wiedzy/majatek-wspolny-osobisty/">wspólnym majątkiem</a>. Nie można bez zgody małżonka sprzedać wspólnej nieruchomości. Na akcie muszą stawić się oboje małżonkowie (albo musi zostać przedstawiona zgoda drugiego małżonka w formie aktu notarialnego). Bez niej notariusz nie sporządzi umowy.
         </p>
       </div>
 
       <div class="blog-prose__section">
         <h2>5. Zastrzeżony numer PESEL</h2>
         <p>
-          Notariusz przed dokonaniem czynności notarialnej obejmującej: nabycie, zbycie lub obciążenie nieruchomości lub udziału w nieruchomości, prawa użytkowania wieczystego, spółdzielczego własnościowego prawa do lokalu lub udziału w nich, bądź sporządzenie pełnomocnictwa do nabycia, zbycia lub obciążenia nieruchomości lub udziału w nieruchomości, prawa użytkowania wieczystego, spółdzielczego własnościowego prawa do lokalu lub udziału w nich – weryfikuje strony czynności w <strong>rejestrze zastrzeżeń numerów PESEL</strong>. Jeżeli stroną lub mocodawcą jest osoba fizyczna, której <strong>numer PESEL jest zastrzeżony</strong> w rejestrze zastrzeżeń numerów PESEL albo w przypadku niedostępności systemu teleinformatycznego, w którym prowadzony jest rejestr zastrzeżeń numerów PESEL – Notariusz odmawia dokonania czynności notarialnej.
+          Notariusz przed dokonaniem czynności notarialnej obejmującej: nabycie, zbycie lub obciążenie nieruchomości lub udziału w nieruchomości, prawa użytkowania wieczystego, spółdzielczego własnościowego prawa do lokalu lub udziału w nich, bądź sporządzenie pełnomocnictwa do nabycia, zbycia lub obciążenia nieruchomości lub udziału w nieruchomości, prawa użytkowania wieczystego, spółdzielczego własnościowego prawa do lokalu lub udziału w nich – weryfikuje strony czynności w rejestrze zastrzeżeń numerów PESEL. Jeżeli stroną lub mocodawcą jest osoba fizyczna, której <strong>numer PESEL jest zastrzeżony</strong> w rejestrze zastrzeżeń numerów PESEL albo w przypadku niedostępności systemu teleinformatycznego, w którym prowadzony jest rejestr zastrzeżeń numerów PESEL – Notariusz odmawia dokonania czynności notarialnej.
         </p>
       </div>
 
       <div class="blog-prose__section">
         <h2>6. Brak ważnego dokumentu tożsamości lub wadliwe pełnomocnictwo</h2>
         <p>
-          Takie sytuacje zdarzają się w przypadku, gdy strona czynności przedstawia <strong>nieważny dowód osobisty</strong> bądź przynosi pełnomocnictwo sporządzone w nieodpowiedniej formie.
+          Takie sytuacje zdarzają się w przypadku, gdy strona czynności przedstawia nieważny dowód osobisty bądź przynosi pełnomocnictwo sporządzone w nieodpowiedniej formie.
         </p>
       </div>
 
@@ -216,30 +196,6 @@ schema_json: |
         <h2>Wstępna weryfikacja dokumentów przed wizytą w kancelarii</h2>
         <p>
           Aby uniknąć stresu i niepotrzebnej wizyty, przed umówieniem terminu aktu notarialnego warto skontaktować się z naszą Kancelarią Notarialną w Kielcach i przesłać skany lub numery ksiąg wieczystych do wstępnej weryfikacji na adres e-mail: <a href="mailto:kancelaria@kieleckinotariusz.pl">kancelaria@kieleckinotariusz.pl</a>. Dostępny jest również nasz telefon: <a href="tel:+48789741377">789 741 377</a>, codziennie do godziny 20:00.
-        </p>
-      </div>
-
-      <div class="blog-prose__section">
-        <h2>Najczęściej zadawane pytania (FAQ)</h2>
-
-        <h3>Czy notariusz może odmówić sporządzenia aktu, jeśli obie strony zgadzają się na jego treść?</h3>
-        <p>
-          Tak. Zgodnie z art. 81 ustawy Prawo o notariacie notariusz ma obowiązek odmówić dokonania czynności notarialnej sprzecznej z prawem – nawet wtedy, gdy wszystkie strony transakcji zgodnie proszą o sporządzenie aktu (np. przy zaniżaniu ceny w akcie, pozornej darowiźnie lub próbie pominięcia prawa pierwokupu).
-        </p>
-
-        <h3>Czy zastrzeżony numer PESEL uniemożliwia podpisanie aktu notarialnego?</h3>
-        <p>
-          Tak, w przypadku czynności dotyczących nabycia, zbycia lub obciążenia nieruchomości, prawa użytkowania wieczystego lub spółdzielczego własnościowego prawa do lokalu oraz pełnomocnictw do tych czynności. Przed aktem notariusz weryfikuje strony w rejestrze zastrzeżeń numerów PESEL i w razie aktywnego zastrzeżenia lub niedostępności systemu musi odmówić dokonania czynności.
-        </p>
-
-        <h3>Dlaczego notariusz może poprosić rodzinę o opuszczenie gabinetu podczas rozmowy ze starszym klientem?</h3>
-        <p>
-          Aby czynność prawna była ważna, osoba składająca oświadczenie woli musi działać w pełni świadomie i swobodnie. Rozmowa na osobności pozwala notariuszowi ocenić poczytalność strony i upewnić się, że klient rozumie treść czynności oraz nie działa pod presją osób towarzyszących.
-        </p>
-
-        <h3>Jak uniknąć odmowy sporządzenia aktu notarialnego w dniu wizyty?</h3>
-        <p>
-          Przed umówionym terminem warto przesłać do kancelarii skany dokumentów oraz numery ksiąg wieczystych do wstępnej, bezpłatnej weryfikacji, sprawdzić ważność dowodu osobistego, cofnąć ewentualne zastrzeżenie numeru PESEL oraz upewnić się, czy wymagana jest obecność lub notarialna zgoda współmałżonka.
         </p>
       </div>
 
