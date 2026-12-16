@@ -1133,6 +1133,57 @@ details[open] summary {
   color: rgba(245, 245, 245, 0.78);
 }
 
+.matter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.matter-chip {
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(245, 245, 245, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.matter-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold-light);
+}
+
+.matter-chip.is-active {
+  color: var(--ink);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.form-feedback {
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+.form-feedback--success {
+  border-color: rgba(143, 214, 158, 0.55);
+  background: rgba(46, 125, 67, 0.28);
+}
+
+.form-feedback--error {
+  border-color: rgba(244, 155, 155, 0.65);
+  background: rgba(178, 52, 52, 0.28);
+}
+
 .map-placeholder {
   min-height: 260px;
   display: grid;

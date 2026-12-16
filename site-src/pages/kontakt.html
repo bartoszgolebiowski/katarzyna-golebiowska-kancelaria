@@ -105,73 +105,89 @@ schema_json: |
     <form
       id="contact-form"
       class="contact-form"
-      action="mailto:kancelaria@kieleckinotariusz.pl"
+      action="/api/contact"
       method="post"
-      enctype="text/plain"
+      novalidate
     >
       <div class="section-heading">
         <p class="eyebrow form-note">Formularz</p>
         <h2>Umów czynność</h2>
         <p class="form-note">
-          Wybierz rodzaj sprawy i zostaw numer telefonu lub adres e-mail,
-          abyśmy mogli się z Tobą skontaktować. Nie wymagamy podawania obu
-          danych – wystarczy jedna preferowana forma kontaktu.
+          Wybierz temat i zostaw numer telefonu lub adres e-mail – wystarczy
+          jedna forma kontaktu. Odpowiadamy bezpośrednio ze strony, bez
+          otwierania programu pocztowego.
         </p>
       </div>
+
+      <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+        <label for="website">Nie wypełniaj tego pola</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
       <div class="form-grid">
         <div class="form-field form-field--full">
           <label for="matter">Rodzaj sprawy</label>
-          <select id="matter" name="Rodzaj sprawy" required>
-            <option value="">— wybierz —</option>
-            <option>Umowa sprzedaży</option>
-            <option>Umowa zamiany</option>
-            <option>Umowa darowizny</option>
-            <option>Dział spadku</option>
-            <option>Zniesienie współwłasności</option>
-            <option>Umowa o dożywocie</option>
-            <option>Akt poświadczenia dziedziczenia</option>
-            <option>Odrzucenie bądź przyjęcie spadku</option>
-            <option>Umowa przedwstępna</option>
-            <option>Umowa o zbycie spadku</option>
-            <option>Zrzeczenie się dziedziczenia</option>
-            <option>Testament</option>
-            <option>Pełnomocnictwo</option>
-            <option>Założenie spółki</option>
-            <option>Zmiana umowy spółki</option>
-            <option>Inne sprawy spółkowe</option>
-            <option>Podział majątku wspólnego</option>
-            <option>Rozdzielność majątkowa</option>
-            <option>Służebności</option>
-            <option>Depozyt notarialny</option>
-            <option>Hipoteka</option>
-            <option>Najem</option>
-            <option>Dzierżawa</option>
-            <option>Ugoda</option>
-            <option>Umowa alimentacyjna</option>
-            <option>Poświadczenie podpisu</option>
-            <option>Poświadczenie kopii</option>
-            <option>Inne</option>
+          <div class="matter-chips" role="group" aria-label="Najczęstsze sprawy">
+            <button type="button" class="matter-chip" data-matter="Umowa sprzedaży">Sprzedaż nieruchomości</button>
+            <button type="button" class="matter-chip" data-matter="Umowa darowizny">Darowizna</button>
+            <button type="button" class="matter-chip" data-matter="Akt poświadczenia dziedziczenia">Spadek</button>
+            <button type="button" class="matter-chip" data-matter="Testament">Testament</button>
+            <button type="button" class="matter-chip" data-matter="Pełnomocnictwo">Pełnomocnictwo</button>
+            <button type="button" class="matter-chip" data-matter="Założenie spółki">Spółka</button>
+          </div>
+          <select id="matter" name="matter" required>
+            <option value="">— wybierz z pełnej listy —</option>
+            <optgroup label="Nieruchomości i majątek">
+              <option>Umowa sprzedaży</option>
+              <option>Umowa przedwstępna</option>
+              <option>Umowa darowizny</option>
+              <option>Umowa zamiany</option>
+              <option>Umowa o dożywocie</option>
+              <option>Zniesienie współwłasności</option>
+              <option>Służebności</option>
+              <option>Hipoteka</option>
+              <option>Najem</option>
+              <option>Dzierżawa</option>
+              <option>Depozyt notarialny</option>
+            </optgroup>
+            <optgroup label="Spadki i sprawy rodzinne">
+              <option>Akt poświadczenia dziedziczenia</option>
+              <option>Odrzucenie bądź przyjęcie spadku</option>
+              <option>Dział spadku</option>
+              <option>Testament</option>
+              <option>Zrzeczenie się dziedziczenia</option>
+              <option>Umowa o zbycie spadku</option>
+              <option>Rozdzielność majątkowa</option>
+              <option>Podział majątku wspólnego</option>
+              <option>Umowa alimentacyjna</option>
+            </optgroup>
+            <optgroup label="Pełnomocnictwa i poświadczenia">
+              <option>Pełnomocnictwo</option>
+              <option>Poświadczenie podpisu</option>
+              <option>Poświadczenie kopii</option>
+            </optgroup>
+            <optgroup label="Spółki">
+              <option>Założenie spółki</option>
+              <option>Zmiana umowy spółki</option>
+              <option>Inne sprawy spółkowe</option>
+            </optgroup>
+            <optgroup label="Pozostałe">
+              <option>Ugoda</option>
+              <option>Inne</option>
+            </optgroup>
           </select>
         </div>
+
         <div class="form-field form-field--full">
-          <label for="message">Napisz wiadomość</label>
-          <textarea
-            id="message"
-            name="Opis sprawy"
-            placeholder="Opisz krótko, czego dotyczy sprawa. Jeśli masz dodatkowe pytania, napisz je tutaj."
-            required
-          ></textarea>
-        </div>
-        <div class="form-field form-field--full">
-          <p class="form-note">
-            <strong>Preferowana forma kontaktu zwrotnego:</strong>
+          <p class="form-note" style="margin: 0;">
+            <strong>Jak mamy się skontaktować?</strong> (wystarczy jedno z poniższych pól)
           </p>
         </div>
         <div class="form-field">
           <label for="phone">Numer telefonu</label>
           <input
             id="phone"
-            name="Telefon"
+            name="phone"
             type="tel"
             autocomplete="tel"
             placeholder="np. 600 123 456"
@@ -181,15 +197,30 @@ schema_json: |
           <label for="email">Adres e-mail</label>
           <input
             id="email"
-            name="Email"
+            name="email"
             type="email"
             autocomplete="email"
             placeholder="np. jan@example.pl"
           />
         </div>
+
+        <div class="form-field form-field--full">
+          <label for="message">Krótki opis sprawy (opcjonalnie)</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Możesz krótko opisać sprawę lub po prostu zostawić numer – oddzwonimy i dopytamy o szczegóły."
+          ></textarea>
+        </div>
       </div>
-      <button class="button" type="submit">Wyślij wiadomość</button>
-      <div id="contact-form-feedback" class="form-note" style="margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line, #e2dad0); border-radius: 6px; background: rgba(77, 44, 38, 0.04);" hidden aria-live="polite"></div>
+
+      <button class="button" type="submit" id="contact-submit-btn">Wyślij wiadomość</button>
+      <div id="contact-form-feedback" class="form-feedback" hidden aria-live="polite"></div>
+      <p class="form-note" style="margin: 0; font-size: 13px;">
+        Na etapie pierwszego kontaktu prosimy o niepodawanie numeru PESEL ani
+        szczegółowych danych z dokumentów. Szczegóły przetwarzania danych
+        znajdziesz w <a href="polityka-prywatnosci.html" style="color: inherit; text-decoration: underline;">Polityce prywatności</a>.
+      </p>
     </form>
   </div>
 </section>

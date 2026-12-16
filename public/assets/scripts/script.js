@@ -104,61 +104,155 @@ Dziękuję!`;
 });
 
 if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
+  const formLoadedAt = Date.now();
+  const matterEl = contactForm.querySelector("#matter");
+  const phoneEl = contactForm.querySelector("#phone");
+  const emailEl = contactForm.querySelector("#email");
+  const messageEl = contactForm.querySelector("#message");
+  const websiteEl = contactForm.querySelector("#website");
+  const submitBtn = contactForm.querySelector("#contact-submit-btn");
+  const feedback = document.getElementById("contact-form-feedback");
+  const chips = Array.from(contactForm.querySelectorAll(".matter-chip"));
+
+  const syncChips = (selectedValue) => {
+    chips.forEach((chip) => {
+      const isMatch = chip.dataset.matter === selectedValue;
+      chip.classList.toggle("is-active", isMatch);
+      chip.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    });
+  };
+
+  const clearCustomValidity = () => {
+    matterEl?.setCustomValidity("");
+    phoneEl?.setCustomValidity("");
+    emailEl?.setCustomValidity("");
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const val = chip.dataset.matter || "";
+      if (matterEl) {
+        matterEl.value = val;
+        clearCustomValidity();
+        syncChips(val);
+      }
+    });
+  });
+
+  if (matterEl) {
+    matterEl.addEventListener("change", () => {
+      clearCustomValidity();
+      syncChips(matterEl.value);
+    });
+  }
+
+  phoneEl?.addEventListener("input", clearCustomValidity);
+  emailEl?.addEventListener("input", clearCustomValidity);
+
+  const isValidPolishPhone = (raw) => {
+    if (!/^[+\d\s()-]+$/.test(raw)) return false;
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length === 9) return true;
+    if (digits.length === 11 && digits.startsWith("48")) return true;
+    if (digits.length === 13 && digits.startsWith("0048")) return true;
+    return false;
+  };
+
+  const showFeedback = (type, text) => {
+    if (!feedback) return;
+    feedback.hidden = false;
+    feedback.className = `form-feedback form-feedback--${type}`;
+    feedback.textContent = text;
+  };
+
+  const failField = (el, msg) => {
+    showFeedback("error", msg);
+    if (el) {
+      el.setCustomValidity(msg);
+      el.reportValidity();
+    }
+  };
+
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    clearCustomValidity();
 
-    const action = contactForm.getAttribute("action") || "";
-    const to = action.startsWith("mailto:")
-      ? action.replace(/^mailto:/i, "")
-      : action || "kancelaria@kieleckinotariusz.pl";
+    const matter = (matterEl?.value || "").trim();
+    const phone = (phoneEl?.value || "").trim();
+    const email = (emailEl?.value || "").trim();
+    const message = (messageEl?.value || "").trim();
+    const website = (websiteEl?.value || "").trim();
 
-    const getVal = (selector) =>
-      (contactForm.querySelector(selector)?.value || "").trim();
-    const phone = getVal("#phone");
-    const email = getVal("#email");
-    const matterEl = contactForm.querySelector("#matter");
-    const matter = matterEl
-      ? matterEl.options[matterEl.selectedIndex].text.trim()
-      : "";
-    const message = getVal("#message");
-
-    const subjectRaw = `Zapytanie ze strony – ${matter}`;
-    const contactLines = [`Rodzaj sprawy: ${matter}`];
-    if (phone) contactLines.push(`Telefon: ${phone}`);
-    if (email) contactLines.push(`E-mail: ${email}`);
-    const bodyRaw = `${contactLines.join("\n")}\n\nOpis sprawy:\n${message}`;
-
-    const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyRaw)}`;
-
-    const feedback = document.getElementById("contact-form-feedback");
-    if (feedback) {
-      feedback.hidden = false;
-      feedback.innerHTML = "";
-      const info = document.createElement("p");
-      info.style.margin = "0 0 10px 0";
-      info.textContent =
-        "Otwieramy Twój program pocztowy… Jeśli korzystasz z poczty w przeglądarce (np. Gmail, WP, Onet) i okno wiadomości się nie otworzyło, skopiuj gotową treść i wyślij ją na adres " +
-        to +
-        ":";
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "button button--small";
-      copyBtn.textContent = "Skopiuj e-mail i treść zapytania";
-      copyBtn.addEventListener("click", async () => {
-        const clipText = `Do: ${to}\nTemat: ${subjectRaw}\n\n${bodyRaw}`;
-        try {
-          await navigator.clipboard.writeText(clipText);
-          copyBtn.textContent = "Skopiowano do schowka ✓";
-        } catch {
-          window.prompt("Skopiuj poniższą treść wiadomości:", clipText);
-        }
-      });
-      feedback.appendChild(info);
-      feedback.appendChild(copyBtn);
+    if (!matter) {
+      failField(matterEl, "Wybierz rodzaj sprawy z listy lub kliknij jeden z kafelków powyżej.");
+      return;
     }
 
-    // Open user's mail client with prefilled subject and body
-    window.location.href = mailto;
+    if (!phone && !email) {
+      failField(phoneEl, "Podaj numer telefonu lub adres e-mail, abyśmy mogli się z Tobą skontaktować.");
+      return;
+    }
+
+    if (phone && !isValidPolishPhone(phone)) {
+      failField(phoneEl, "Podaj poprawny, 9-cyfrowy numer telefonu (np. 600 123 456).");
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      failField(emailEl, "Podany adres e-mail wygląda na nieprawidłowy.");
+      return;
+    }
+
+    const defaultBtnText = submitBtn ? submitBtn.textContent : "Wyślij wiadomość";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Wysyłanie wiadomości…";
+    }
+    if (feedback) {
+      feedback.hidden = true;
+    }
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          matter,
+          phone,
+          email,
+          message,
+          website,
+          startedAt: formLoadedAt,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showFeedback(
+          "error",
+          data.error ||
+            "Nie udało się wysłać wiadomości. Zadzwoń pod (41) 361 36 00 lub +48 789 741 377 albo napisz na kancelaria@kieleckinotariusz.pl."
+        );
+        return;
+      }
+
+      showFeedback(
+        "success",
+        "Dziękujemy! Wiadomość została wysłana. Odezwiemy się najszybciej jak to możliwe w godzinach pracy kancelarii."
+      );
+      contactForm.reset();
+      syncChips("");
+    } catch {
+      showFeedback(
+        "error",
+        "Błąd połączenia z serwerem. Prosimy o kontakt telefoniczny lub bezpośrednio na adres kancelaria@kieleckinotariusz.pl."
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
   });
 }
 
